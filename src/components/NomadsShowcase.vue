@@ -2,10 +2,10 @@
   <section class="nomads-showcase-section">
     <div class="showcase-header">
       <div class="header-left">
-        <h2 class="showcase-title">高情商沟通实战模版库 (Nomads Showcase)</h2>
-        <p class="showcase-subtitle">精选职场与人际高频沟通场景，点击“一键套用”生成精准话术与策略</p>
+        <h2 class="showcase-title">实战案例与模板库 (Nomads Showcase)</h2>
+        <p class="showcase-subtitle">精选高频实战场景，点击“一键套用”快速生成高质量结果</p>
       </div>
-      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个沟通范本</span>
+      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个实战模板</span>
     </div>
 
     <div class="showcase-grid">
@@ -43,15 +43,11 @@ import { computed } from 'vue';
 
 const props = defineProps<{
   appTitle?: string;
+  isImage?: boolean;
 }>();
 
 const emit = defineEmits<{
-  (e: 'apply-template', payload: { 
-    prompt: string; 
-    communicationType?: string;
-    targetPerson?: string;
-    toneMode?: string;
-  }): void;
+  (e: 'apply-template', payload: { prompt: string; style?: string }): void;
 }>();
 
 export interface ShowcaseItem {
@@ -59,81 +55,105 @@ export interface ShowcaseItem {
   tag: string;
   title: string;
   prompt: string;
-  communicationType: string;
-  targetPerson: string;
-  toneMode: string;
+  style?: string;
   usageCount: string;
 }
 
-const showcaseItems = computed<ShowcaseItem[]>(() => [
-  {
-    id: 'goutong-1',
-    tag: '向上汇报',
-    title: '申请加薪与职级晋升',
-    prompt: '在公司入职满两年，带队完成核心项目增长30%，希望向直属领导正式提出加薪15%及晋升高级经理的诉求，如何有理有据地沟通？',
-    communicationType: '职场向上汇报与加薪资源申请',
-    targetPerson: '直属领导上司',
-    toneMode: '尊重体贴委婉',
-    usageCount: '38.2k'
-  },
-  {
-    id: 'goutong-2',
-    tag: '跨部门协作',
-    title: '打破踢皮球与推诿僵局',
-    prompt: '产品上线遇到跨部门研发与数据分析人员互相推诿数据接口责任，如何高情商梳理责任链条并推动项目按时交付？',
-    communicationType: '跨部门协作推进与推诿解套',
-    targetPerson: '同级跨部门同事',
-    toneMode: '坚定明确原则',
-    usageCount: '42.5k'
-  },
-  {
-    id: 'goutong-3',
-    tag: '优雅拒绝',
-    title: '拒绝同事临时帮忙顶班',
-    prompt: '同部门同事经常在周末前夕临时找我帮忙顶班值班，我已经连续帮忙三次，这次周末有个人安排，如何委婉且坚定地拒绝？',
-    communicationType: '优雅拒绝不合理工作与借钱',
-    targetPerson: '同级跨部门同事',
-    toneMode: '坚定明确原则',
-    usageCount: '29.7k'
-  },
-  {
-    id: 'goutong-4',
-    tag: '客户危机',
-    title: '安抚愤怒客户退款诉求',
-    prompt: '客户因软件系统偶尔闪退强烈要求退全款并威胁在行业群投诉，如何快速安抚情绪、给出专业补偿方案并保住合作？',
-    communicationType: '客户投诉安抚与危机公关沟通',
-    targetPerson: '重要客户合作方',
-    toneMode: '诚恳谦逊请教',
-    usageCount: '35.1k'
-  },
-  {
-    id: 'goutong-5',
-    tag: '下属管理',
-    title: '下属绩效低效批评与激励',
-    prompt: '新入职员工连续两周交付质量不达标，如何采用 SBI 反馈模式（情境-行为-影响）进行绩效谈话，既指出问题又不打击积极性？',
-    communicationType: '职场向上汇报与加薪资源申请',
-    targetPerson: '下属员工',
-    toneMode: '尊重体贴委婉',
-    usageCount: '21.8k'
-  },
-  {
-    id: 'goutong-6',
-    tag: '人际边界',
-    title: '拒绝亲戚借钱与风险担保',
-    prompt: '远房亲戚想要借款10万元用于个人高风险投资并希望我做担保，如何不伤家族和气地优雅拒绝？',
-    communicationType: '优雅拒绝不合理工作与借钱',
-    targetPerson: '重要客户合作方',
-    toneMode: '坚定明确原则',
-    usageCount: '31.4k'
+// 模拟实战案例数据库（支持根据文本/图像类及应用主题切换）
+const showcaseItems = computed<ShowcaseItem[]>(() => {
+  if (props.isImage) {
+    return [
+      {
+        id: 'img-1',
+        tag: '写真肖像',
+        title: '商务精英形象照',
+        prompt: '高端写字楼背景，身穿深蓝色西装，眼神自信专注，赛博朋克光影效果',
+        style: '<photography>',
+        usageCount: '18.5k'
+      },
+      {
+        id: 'img-2',
+        tag: '概念插画',
+        title: '未来科幻城市海报',
+        prompt: '霓虹灯光的赛博朋克立体城市，飞行汽车，高品质概念插画，8k分辨率',
+        style: '<illustration>',
+        usageCount: '24.1k'
+      },
+      {
+        id: 'img-3',
+        tag: '二次元动漫',
+        title: '日系国潮动漫角色',
+        prompt: '穿着现代汉服的国风少年，手持纸伞，水彩漫感，唯美光感与柔光滤镜',
+        style: '<anime>',
+        usageCount: '15.9k'
+      },
+      {
+        id: 'img-4',
+        tag: '水彩艺术',
+        title: '治愈系自然风景画',
+        prompt: '晨雾中的森林湖泊，阳光穿透树林，水彩渐变质感，温馨治愈风格',
+        style: '<watercolor>',
+        usageCount: '12.3k'
+      }
+    ];
+  } else {
+    return [
+      {
+        id: 'text-1',
+        tag: '职场总结',
+        title: '周报 OKR 成果提炼',
+        prompt: '本周完成了核心模块优化与线上异常排查，请帮我梳理为具备量化指标的 OKR 汇报文案',
+        style: '专业干练，结果导向',
+        usageCount: '32.8k'
+      },
+      {
+        id: 'text-2',
+        tag: '高情商沟通',
+        title: '拒绝不合理加班话术',
+        prompt: '领导在周末突然布置非紧急任务，如何高情商、委婉且有理有据地推迟到工作日处理？',
+        style: '高情商，委婉，有情调',
+        usageCount: '28.4k'
+      },
+      {
+        id: 'text-3',
+        tag: '短视频文案',
+        title: '知识干货吸睛开头',
+        prompt: '准备制作一条关于高效学习法的短视频，设计 3 个能在前 3 秒留住用户的爆款口播开头',
+        style: '专业干练，结果导向',
+        usageCount: '45.1k'
+      },
+      {
+        id: 'text-4',
+        tag: '商务公文',
+        title: '跨部门协同申请函',
+        prompt: '因项目上线需要研发部门配合联调，撰写一份正式、严谨且明确时间节点的协同申请书',
+        style: '专业干练，结果导向',
+        usageCount: '19.7k'
+      },
+      {
+        id: 'text-5',
+        tag: '小红书种草',
+        title: '实战干货笔记排版',
+        prompt: '分享 5 个提升日常工作效率的文字工具，语言亲切，搭配吸引人的标题与 Emoji 排版',
+        style: '高情商，委婉，有情调',
+        usageCount: '36.2k'
+      },
+      {
+        id: 'text-6',
+        tag: '学术润色',
+        title: '论文摘要与结论重构',
+        prompt: '将以下粗糙的研究结论重写为学术规范、逻辑严密且无语法语病的论文摘要总结',
+        style: '专业干练，结果导向',
+        usageCount: '22.0k'
+      }
+    ];
   }
-]);
+});
 
 function applyTemplate(item: ShowcaseItem) {
   emit('apply-template', {
     prompt: item.prompt,
-    communicationType: item.communicationType,
-    targetPerson: item.targetPerson,
-    toneMode: item.toneMode
+    style: item.style
   });
 }
 </script>
